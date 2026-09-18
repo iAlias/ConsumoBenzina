@@ -1,163 +1,171 @@
 # ⛽ Consumo Benzina
 
-[![Pubblica su GitHub Pages](https://github.com/iAlias/ConsumoBenzina/actions/workflows/deploy-pages.yml/badge.svg)](https://github.com/iAlias/ConsumoBenzina/actions/workflows/deploy-pages.yml)
-[![Licenza MIT](https://img.shields.io/github/license/iAlias/ConsumoBenzina)](LICENSE)
+**A zero-database web app that tracks your car's fuel consumption and spending from a single JSON file.**
+
+[![Publish to GitHub Pages](https://github.com/iAlias/ConsumoBenzina/actions/workflows/deploy-pages.yml/badge.svg)](https://github.com/iAlias/ConsumoBenzina/actions/workflows/deploy-pages.yml)
+[![License](https://img.shields.io/github/license/iAlias/ConsumoBenzina)](LICENSE)
 [![Node.js >= 18](https://img.shields.io/badge/node-%3E%3D18-339933?logo=node.js&logoColor=white)](package.json)
 
-Applicazione web per monitorare i consumi e le spese di carburante dell'auto.
-Inserisci i chilometri percorsi, il consumo in km/l e il prezzo al litro: il
-resto — litri, spesa, statistiche, andamento mensile — lo calcola l'app.
+🇮🇹 [Leggi in italiano](README.it.md)
 
-Nessun database, nessun account, nessuna configurazione: i dati stanno in un
-unico file JSON che puoi leggere, copiare e modificare a mano.
+Log the distance driven, the fuel economy in km/l and the price per litre for
+each trip — the app works out everything else: litres consumed, money spent,
+running statistics, and the month-by-month trend.
 
-**Demo:** <https://ialias.github.io/ConsumoBenzina/> — dati salvati nel tuo
-browser, nulla lascia il tuo dispositivo.
+There is no database, no account and nothing to configure: the entire archive
+is a single JSON file you can read, copy and edit by hand.
 
-![Schermata del computer di bordo con statistiche, scala di efficienza e grafico dell'andamento mensile](docs/screenshot/dashboard.jpg)
+**Live demo:** <https://ialias.github.io/ConsumoBenzina/> — data is stored in
+your own browser, nothing ever leaves your device.
 
-## Indice
+![Dashboard screenshot showing on-board computer statistics, an efficiency scale and the monthly trend chart](docs/screenshot/dashboard.jpg)
 
-- [Caratteristiche](#caratteristiche)
-- [Tre modi di salvare i dati](#tre-modi-di-salvare-i-dati)
-- [Versione locale](#versione-locale)
-- [Versione per l'hosting, con archivio sul server](#versione-per-lhosting-con-archivio-sul-server)
-- [Versione per l'hosting, senza PHP](#versione-per-lhosting-senza-php)
-- [Esporta e importa](#esporta-e-importa)
-- [Come funziona](#come-funziona)
-- [Inserire più in fretta](#inserire-più-in-fretta)
-- [Il file dei dati](#il-file-dei-dati)
-- [Test](#test)
-- [Struttura del progetto](#struttura-del-progetto)
-- [Licenza](#licenza)
+---
 
-## Caratteristiche
+## Contents
 
-- **Statistiche a colpo d'occhio** — km totali, media km/l ponderata sui
-  chilometri, spesa totale, costo al km, prezzo medio del carburante.
-- **Confronto con il mese scorso** — spesa del mese corrente e variazione
-  percentuale rispetto al precedente.
-- **Grafico dell'andamento mensile** — spesa e consumo medio, ultimi 12 mesi,
-  disegnato in SVG puro: nessuna libreria di grafici.
-- **Filtro per periodo** — tutti i viaggi, un anno o un singolo mese.
-- **Inserimento veloce** — km/l e prezzo al litro proposti automaticamente
-  dall'ultimo viaggio; un pulsante duplica un tragitto abituale con la data di
-  oggi.
-- **Esporta / Importa** — copie di sicurezza e migrazione dell'archivio tra le
-  varianti, stesso formato JSON ovunque.
-- **Funziona ovunque** — un server Node in locale, un hosting con PHP, un
-  hosting puramente statico (GitHub Pages incluso): stesso codice, stesse
-  formule, un solo modulo di calcolo condiviso e testato.
+- [Features](#features)
+- [Three ways to store your data](#three-ways-to-store-your-data)
+- [Local version](#local-version)
+- [Hosted version, with server-side storage](#hosted-version-with-server-side-storage)
+- [Hosted version, without PHP](#hosted-version-without-php)
+- [Export and import](#export-and-import)
+- [How it works](#how-it-works)
+- [Faster data entry](#faster-data-entry)
+- [The data file](#the-data-file)
+- [Tests](#tests)
+- [Project structure](#project-structure)
+- [License](#license)
 
-## Tre modi di salvare i dati
+---
 
-Non c'è database: l'archivio è sempre un file JSON. Esistono tre varianti, che
-condividono tutto il codice tranne il punto in cui i dati vengono scritti.
+## Features
 
-| Variante | Dove stanno i dati | Come si prepara |
+- **Statistics at a glance** — total kilometres, distance-weighted average
+  km/l, total spend, cost per kilometre, average fuel price.
+- **Month-over-month comparison** — current month's spend and the percentage
+  change against the previous one.
+- **Monthly trend chart** — spend and average consumption over the last 12
+  months, drawn in pure SVG: no charting library involved.
+- **Time-range filter** — all trips, a single year, or a single month.
+- **Fast entry** — km/l and price per litre are pre-filled from your last
+  trip; a duplicate button repeats a habitual route with today's date.
+- **Export / Import** — back up your archive and migrate it between the
+  three variants below; the JSON format is identical everywhere.
+- **Runs anywhere** — a local Node server, PHP hosting, or a purely static
+  host (GitHub Pages included): same code, same formulas, one shared and
+  tested calculation module.
+
+## Three ways to store your data
+
+There is no database: the archive is always a JSON file. Three variants share
+all the code except the point where data is written.
+
+| Variant | Where the data lives | How to build it |
 |---|---|---|
-| **Locale** | `data.json` sul tuo PC | `npm start` |
-| **Sul sito, con PHP** | `data.json` sul server, condiviso tra tutti i dispositivi | `npm run build` |
-| **Sul sito, senza PHP** | nel browser di chi apre la pagina | `npm run build locale` |
+| **Local** | `data.json` on your machine | `npm start` |
+| **Hosted, with PHP** | `data.json` on the server, shared across all devices | `npm run build` |
+| **Hosted, without PHP** | in the browser of whoever opens the page | `npm run build locale` |
 
-## Versione locale
+## Local version
 
-```
-npm install     # solo la prima volta
+```bash
+npm install     # first time only
 npm start
 ```
 
-Poi apri <http://localhost:3000>. Per fermare il server, `Ctrl+C` nel terminale.
+Then open <http://localhost:3000>. Stop the server with `Ctrl+C` in the
+terminal.
 
-I dati finiscono in `data.json`: un unico file che puoi copiare, leggere e
-modificare a mano.
+Data is stored in `data.json`: a single file you can copy, read and edit by
+hand.
 
-## Versione per l'hosting, con archivio sul server
+## Hosted version, with server-side storage
 
-```
+```bash
 npm run build
 ```
 
-Genera `dist/`. **Carica il contenuto di `dist/`** (non la cartella stessa)
-nello spazio pubblico del tuo hosting, di solito `public_html` o `www`.
+Generates `dist/`. **Upload the contents of `dist/`** (not the folder
+itself) to your hosting's public web root, usually `public_html` or `www`.
 
-Serve **PHP** sul server — praticamente tutti gli hosting condivisi ce l'hanno.
-Non serve Node.
+This variant requires **PHP** on the server — virtually every shared hosting
+plan has it. Node is not required at runtime.
 
-Subito dopo il caricamento, apri nel browser:
+Right after uploading, open in your browser:
 
 ```
-https://iltuosito.it/percorso/api.php?diagnostica=1
+https://yoursite.example/path/api.php?diagnostica=1
 ```
 
-Risponde in una riga se il server può salvare i dati. Se dice che non può
-scrivere, dal pannello dell'hosting dai il permesso di scrittura alla cartella
+It answers in one line whether the server can save data. If it reports it
+cannot write, grant write permission to the folder from your hosting panel
 (chmod 755).
 
-Attenzione a `.htaccess`: è un file nascosto e molti programmi FTP non lo
-mostrano finché non attivi la visualizzazione dei file nascosti. Serve a
-impedire che qualcuno scarichi `data.json` digitandone l'indirizzo.
+Watch out for `.htaccess`: it's a hidden file and many FTP clients won't show
+it until you enable hidden-file display. It exists to stop anyone from
+downloading `data.json` directly by typing its address.
 
-I dati stanno in `data.json` sul server: **lo stesso archivio da PC e da
-telefono**. `data.json` non è nella cartella `dist/` — lo crea PHP al primo
-salvataggio.
+Data lives in `data.json` on the server: **the same archive from your
+computer and your phone**. `data.json` is not part of the `dist/` folder —
+PHP creates it on the first save.
 
-**La pagina è pubblica**: chiunque conosca l'indirizzo può vedere e modificare i
-viaggi. Non è un problema di riservatezza (sono consumi di benzina), ma di
-vandalismo. Se vuoi, si aggiunge una password.
+**The page is public**: anyone who knows the address can view and edit the
+trips. That's not a privacy concern (it's just fuel consumption data), but it
+is a vandalism risk. A password can be added if you want one.
 
-## Versione per l'hosting, senza PHP
+## Hosted version, without PHP
 
-```
+```bash
 npm run build locale
 ```
 
-Stessa cosa, ma senza `api.php`: i dati vengono salvati **nel browser di chi
-apre la pagina**. Dal telefono vedresti un archivio diverso da quello del PC, e
-cancellare i dati di navigazione cancella i viaggi. Da usare solo se l'hosting
-non esegue PHP.
+Same thing, but without `api.php`: data is saved **in the browser of whoever
+opens the page**. Your phone would show a different archive from your
+computer, and clearing browsing data deletes the trips. Use this variant
+only if your hosting doesn't run PHP.
 
-È la variante pubblicata automaticamente su GitHub Pages, vedi il workflow in
-`.github/workflows/deploy-pages.yml`.
+This is the variant published automatically to GitHub Pages — see the
+workflow in `.github/workflows/deploy-pages.yml`.
 
-## Esporta e importa
+## Export and import
 
-I pulsanti in alto a destra funzionano in tutte le versioni. **Esporta** scarica
-un file JSON identico a `data.json`; **Importa** lo ricarica, dopo aver detto
-quanti viaggi arrivano e quanti se ne perdono.
+The buttons in the top-right corner work in every version. **Export**
+downloads a JSON file identical to `data.json`; **Import** reloads one,
+after reporting how many trips will be added and how many will be lost.
 
-Servono per le copie di sicurezza e per spostare l'archivio da una versione
-all'altra: il formato è lo stesso ovunque.
+They're meant for backups and for moving the archive between variants: the
+format is the same everywhere.
 
-## Come funziona
+## How it works
 
-Per ogni viaggio l'app calcola:
+For every trip the app computes:
 
 ```
-litri = km / (km/l)
-spesa = litri × prezzo al litro
+litres = km / (km per litre)
+spend  = litres × price per litre
 ```
 
-Vengono salvati solo i dati che inserisci tu. Litri e spesa sono sempre
-ricalcolati, quindi correggere un viaggio aggiorna tutto senza lasciare valori
-vecchi in giro.
+Only the values you type in are stored. Litres and spend are always
+recalculated, so correcting a trip updates everything without leaving stale
+values behind.
 
-La media km/l mostrata in alto è ponderata sui chilometri: un viaggio da 500 km
-pesa più di uno da 20 km.
+The average km/l shown at the top is weighted by distance: a 500 km trip
+counts more than a 20 km one.
 
-## Inserire più in fretta
+## Faster data entry
 
-Km/l e prezzo al litro arrivano già compilati con quelli del tuo viaggio più
-recente, così per registrarne uno nuovo spesso basta scrivere i chilometri. I
-campi proposti hanno il bordo tratteggiato: sono da confermare, e appena ci
-scrivi dentro tornano normali.
+Km/l and price per litre are pre-filled from your most recent trip, so
+logging a new one is often just a matter of typing the distance. Pre-filled
+fields have a dashed border to mark them as suggestions; they turn solid as
+soon as you type into them.
 
-Per un tragitto che ripeti spesso, il pulsante **duplica** sulla riga riapre il
-form con gli stessi valori e la data di oggi.
+For a route you repeat often, the **duplicate** button on its row reopens the
+form with the same values and today's date.
 
-## Il file dei dati
+## The data file
 
-Stesso formato in tutte le varianti:
+Same format across every variant:
 
 ```json
 {
@@ -175,44 +183,58 @@ Stesso formato in tutte le varianti:
 }
 ```
 
-Nella versione locale, se `data.json` risulta illeggibile il server si ferma
-all'avvio con un messaggio e **non lo sovrascrive**, così i dati restano
-recuperabili.
+In the local version, if `data.json` turns out to be unreadable the server
+refuses to start and prints an error, **without overwriting the file**, so
+the data stays recoverable.
 
-## Test
+## Tests
 
-```
+```bash
 npm test
 ```
 
-34 test (`node --test`, nessuna dipendenza aggiuntiva) su formule, statistiche
-e validazione: `public/calcoli.js` e `public/dominio.js`.
+34 tests (`node --test`, no extra dependencies) covering formulas,
+statistics and validation: `public/calcoli.js` and `public/dominio.js`.
 
-## Struttura del progetto
+## Project structure
 
 ```
-server.js          API REST e file statici (versione locale)
-build.js           prepara dist/ per l'hosting
-lib/archivio.js    lettura e scrittura di data.json
+server.js          REST API and static files (local version)
+build.js           prepares dist/ for hosting
+lib/archivio.js    reads and writes data.json
 php/
-  api.php          archivio sul server: legge e scrive data.json
-  .htaccess        impedisce di scaricare data.json direttamente
+  api.php          server-side archive: reads and writes data.json
+  .htaccess        prevents direct download of data.json
 public/
-  calcoli.js       formule e statistiche — condiviso
-  dominio.js       validazione e composizione della risposta — condiviso
-  dati.js          indica dove salvare (riscritto da build.js in dist/)
-  dati-rete.js     salvataggio tramite il server Node
-  dati-php.js      salvataggio tramite api.php
-  dati-locale.js   salvataggio in localStorage
-  app.js           interfaccia
+  calcoli.js       formulas and statistics — shared
+  dominio.js       validation and response composition — shared
+  dati.js          indicates where to save (rewritten by build.js in dist/)
+  dati-rete.js     persistence through the Node server
+  dati-php.js      persistence through api.php
+  dati-locale.js   persistence in localStorage
+  app.js           user interface
   index.html, stile.css
-test/              test di calcoli.js e dominio.js
+test/              tests for calcoli.js and dominio.js
 ```
 
-`api.php` non calcola niente: salva e rilegge soltanto. Litri, spese e
-statistiche restano in `calcoli.js`, che gira nella pagina in tutte e tre le
-versioni.
+`api.php` computes nothing: it only saves and re-reads data. Litres, spend
+and statistics all live in `calcoli.js`, which runs in the page across all
+three versions.
 
-## Licenza
+## Requirements
 
-Distribuito con licenza [MIT](LICENSE).
+- **Node.js 18+** for the local version and for building the hosted variants
+- **PHP** on the server, only for the "hosted, with server-side storage"
+  variant
+- No build step, framework or bundler is otherwise required — the front end
+  is plain HTML, CSS and JavaScript
+
+## Contributing
+
+Issues and pull requests are welcome. Please keep `npm test` green and keep
+the shared calculation logic in `public/calcoli.js` / `public/dominio.js` the
+single source of truth for all three variants.
+
+## License
+
+Distributed under the [MIT](LICENSE) license.
